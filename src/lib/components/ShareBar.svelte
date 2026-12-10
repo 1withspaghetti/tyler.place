@@ -25,7 +25,7 @@
 
 <div class={cn('flex items-center gap-4', className)} {...restProps}>
 	<a
-		class="block p-2 hover:bg-background/20 rounded-lg"
+		class="block rounded-lg p-2 hover:bg-background/20"
 		aria-label="Email"
 		title="Email Me"
 		href="mailto:tylerlplace@gmail.com"
@@ -35,7 +35,7 @@
 		<Mail class="size-6" strokeWidth={2.5} />
 	</a>
 	<a
-		class="block p-2 hover:bg-background/20 rounded-lg"
+		class="block rounded-lg p-2 hover:bg-background/20"
 		aria-label="Github"
 		title="My Github"
 		href="https://github.com/1withspaghetti"
@@ -45,7 +45,7 @@
 		<SiGithub class="size-6" title="My Github" strokeWidth={2.5} />
 	</a>
 	<button
-		class="block p-2 hover:bg-background/20 rounded-lg cursor-pointer"
+		class="block cursor-pointer rounded-lg p-2 hover:bg-background/20"
 		aria-label="Share"
 		title="Share URL"
 		onclick={share}

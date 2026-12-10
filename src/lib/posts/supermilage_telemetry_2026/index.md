@@ -34,20 +34,21 @@ During my first year on [Cal Poly's Supermilage Team](https://sites.google.com/v
 
 The data originated from a custom-build [vesc-based motor controller](https://www.vesclabs.com/), which reported stats such as current amperage and voltage. What it doesn't record accurately, however, is the distance that the car has actually traveled. For that, the car used a hall effect sensor with a magnet on the wheel to record every wheel spin. The table of data values is below.
 
-| Name         	| Description                                                             	|
-|--------------	|-------------------------------------------------------------------------	|
-| tempMosfet   	| The temperature of the mosfet on the motor controller                   	|
-| tempMotor    	| Temperature of the motor                                                	|
-| motorCurrent 	| The average amps fed to the motor since the last update                 	|
-| inputCurrent 	| The average input amps into the motor controller since the last update  	|
-| dutyCycle    	| The current duty cycle of the motor                                     	|
-| tacho        	| The absolute total revolutions (Via hall effect sensor)                 	|
-| rpm          	| The revolutions per minute of the car's wheels (Via hall effect sensor) 	|
-| volts        	| The current voltage into the motor                                      	|
-| wattHours    	| The total watt hours that have been consumed since the motor controller 	|
-| error        	| The fault code, if any, currently reported by the motor controller      	|
+| Name         | Description                                                             |
+| ------------ | ----------------------------------------------------------------------- |
+| tempMosfet   | The temperature of the mosfet on the motor controller                   |
+| tempMotor    | Temperature of the motor                                                |
+| motorCurrent | The average amps fed to the motor since the last update                 |
+| inputCurrent | The average input amps into the motor controller since the last update  |
+| dutyCycle    | The current duty cycle of the motor                                     |
+| tacho        | The absolute total revolutions (Via hall effect sensor)                 |
+| rpm          | The revolutions per minute of the car's wheels (Via hall effect sensor) |
+| volts        | The current voltage into the motor                                      |
+| wattHours    | The total watt hours that have been consumed since the motor controller |
+| error        | The fault code, if any, currently reported by the motor controller      |
 
-My task was to collect this data and then: 
+My task was to collect this data and then:
+
 1. Display it to the diver
 2. Relay it to the people in the stands
 3. Persist the data for later analysis
@@ -58,7 +59,7 @@ My main designed built off the existing system to also use the phone's cellular 
 
 The phone itself could also collect more data for me, including GPS location and heading. It may be a lot less accurate than something like a [ZED-F9P](https://www.sparkfun.com/sparkfun-gps-rtk-sma-breakout-zed-f9p-qwiic.html) with RTK positioning, but it was cheap and used less power. On a higher budget, I would love to set up a module like this for more advanced data collection.
 
-## Infrastructure Design 
+## Infrastructure Design
 
 For this Car -> Phone -> Cloud data pipeline to work well, it needed to be resilient to errors such as a lack of cellular connection. Because of this, I designed the phone application with a **local-first philosophy**. It was built as a PWA (Progressive Web App) to run on any phone and work offline despite being a website. Additionally, it stored all data it received in a local [IndexedDB ](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) and synced the data when a connection was available. This was a great call as, during the competition, connection dropped multiple times.
 

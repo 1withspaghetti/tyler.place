@@ -39,11 +39,11 @@
 	}}
 />
 
-<article class="w-full max-w-4xl p-4 sm:p-8 mx-auto flex flex-col">
-	<h1 class="text-4xl font-bold font-heading mb-4 text-center">
+<article class="mx-auto flex w-full max-w-4xl flex-col p-4 sm:p-8">
+	<h1 class="mb-4 text-center font-heading text-4xl font-bold">
 		{post.title ?? 'Untitled'}
 	</h1>
-	<div class="text-muted-foreground text-center">
+	<div class="text-center text-muted-foreground">
 		<p>
 			{#if post.date}{new Date(post.date).toLocaleDateString()} &nbsp;|&nbsp;{/if}
 			By <a href={resolve('/')} class="underline">Tyler Place</a>
@@ -62,7 +62,7 @@
 				style:background-image={post.lqip ? `url('${post.lqip.lqip}')` : undefined}
 				style:background-size="cover"
 				style:font-size="0"
-				class="w-full my-8 aspect-video object-cover object-center"
+				class="my-8 aspect-video w-full object-cover object-center"
 			/>
 		</picture>
 	{:else}

@@ -5,8 +5,8 @@
 	let { children }: { children?: Snippet } = $props();
 </script>
 
-<footer class="w-full max-w-4xl mx-auto p-8 mt-24">
-	<div class="flex items-center justify-between text-muted-foreground text-sm">
+<footer class="mx-auto mt-24 w-full max-w-4xl p-8">
+	<div class="flex items-center justify-between text-sm text-muted-foreground">
 		<div>
 			<p>©2026 Tyler Place</p>
 		</div>

@@ -36,6 +36,6 @@
 		style:background-position="center"
 		style:font-size="0"
 		{...props}
-		class={cn('aspect-9/16 sm:aspect-4/3 xl:aspect-video object-cover object-center', props.class)}
+		class={cn('aspect-9/16 object-cover object-center sm:aspect-4/3 xl:aspect-video', props.class)}
 	/>
 </picture>

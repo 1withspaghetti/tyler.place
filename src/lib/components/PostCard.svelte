@@ -22,16 +22,15 @@
 					style:background-image={post.lqip ? `url('${post.lqip.lqip}')` : undefined}
 					style:background-size="cover"
 					style:font-size="0"
-					class="w-full max-w-xs aspect-video object-cover object-center"
+					class="aspect-video w-full max-w-xs object-cover object-center"
 				/>
 			</picture>
 		</a>
 	{/if}
 	<Card.Header>
-		<Card.Title class="line-clamp-1"
-			><a href={resolve('/post/[slug]', { slug: post.slug })}>{post.title || 'Untitled'}</a
-			></Card.Title
-		>
+		<Card.Title class="line-clamp-1">
+			<a href={resolve('/post/[slug]', { slug: post.slug })}>{post.title || 'Untitled'}</a>
+		</Card.Title>
 		{#if post.date}
 			<Card.Description class="mt-1">
 				{new Date(post.date).toLocaleDateString()}
@@ -45,15 +44,18 @@
 	</Card.Header>
 	<Card.Footer class="gap-2">
 		{#if post.actionHref}
-			<Button variant="default" size="lg" href={post.actionHref} class="flex-1"
-				>{post.actionText || 'Visit'} <ExternalLink class="size-4" /></Button
-			>
+			<Button variant="default" size="lg" href={post.actionHref} class="flex-1">
+				{post.actionText || 'Visit'}
+				<ExternalLink class="size-4" />
+			</Button>
 		{/if}
 		<Button
 			variant="outline"
 			size="lg"
 			href={resolve('/post/[slug]', { slug: post.slug })}
-			class="flex-1">Read More</Button
+			class="flex-1"
 		>
+			Read More
+		</Button>
 	</Card.Footer>
 </Card.Root>

@@ -8,8 +8,8 @@
 
 <SvelteSeo title="Error | Tyler Place" />
 
-<div class="min-h-screen flex flex-col items-center pt-24">
-	<h1 class="text-6xl font-heading font-semibold mb-2">{page.status}</h1>
-	<p class="text-2xl italic mb-4">{page.error?.message || 'Unknown :<'}</p>
+<div class="flex min-h-screen flex-col items-center pt-24">
+	<h1 class="mb-2 font-heading text-6xl font-semibold">{page.status}</h1>
+	<p class="mb-4 text-2xl italic">{page.error?.message || 'Unknown :<'}</p>
 	<Button href={resolve('/')} variant="default" size="lg"><ChevronLeft /> Go Home</Button>
 </div>

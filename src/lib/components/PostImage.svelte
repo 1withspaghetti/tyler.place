@@ -24,7 +24,7 @@
 		style:background-image={lqip ? `url('${lqip.lqip}')` : undefined}
 		style:background-size="cover"
 		style:font-size="0"
-		class={cn('w-full h-auto', className)}
+		class={cn('h-auto w-full', className)}
 		{...restProps}
 	/>
 </picture>
