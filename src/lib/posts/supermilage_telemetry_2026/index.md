@@ -78,6 +78,26 @@ Spectators also get access to a similar interface, minus the buttons for trip co
 This spectator interface is also built to be public, meaning anybody in the stands can, for example, scan a QR code on the car and view a clone of the current driver dashboard. This does not necessarily help us in our goals, but data transparency is good and makes the race more enjoyable for everybody.
 
 <PostImage src={spectator_screen_1} lqip={spectator_screen_1_lqip} />
-<PostImage src={spectator_screen_1} lqip={spectator_screen_2_lqip} />
+<PostImage src={spectator_screen_2} lqip={spectator_screen_2_lqip} />
 
-$` a+b `$
+## Analysis
+
+Because the software provides a replay feature that allows us to closely analyze specific segments of the race, we can carefully examine the startup phase for the most efficient ramp-up profile. By repeatedly reviewing the acceleration period from 0 MPH to the target cruising speed, we were able to determine which ramp-up profile produced the most efficient results.
+
+A key objective during this analysis was to minimize transient spikes in current, as these correspond to inefficient energy usage and increased electrical/mechanical stress on the system. This was evaluated by analyzing the rate of change of current over time, $`\frac{dI}{dt}`$, where large magnitudes indicate abrupt load changes. Additionally, total energy consumption during the startup phase was estimated using
+
+```math
+E = \int V(t)I(t) dt
+```
+
+and compared across different ramp-up profiles. The most efficient profile was identified as the one that minimized both peak current and high $`\frac{dI}{dt}`$ regions while achieving the desired steady-state speed within an acceptable time frame.
+
+Since we control our motor via either current (sets torque) or voltage (set speed), by using the data we can combine a mix of both for a smooth efficient current curve. Without the telemetry system to inform us on these values, our on-track performance would be significantly worse.
+
+## Whats Next
+
+Next year, there is still a lot I want to improve on the system. Mainly I want the data to be transferred via LoRa (Long Range radio) instead of depending on cellular. I want to cut the phone out of the required pipeline because it is another point of failure and a unneeded requirement for data collection. Ideally, the car itself both hosts a Bluetooth server for the driver dashboard, in addition to broadcasting the data over the radio for a receiver in the stands to pick up and log. I also want to provide an easier way to download and analyze the data, perhaps integrating into existing analysis tools.
+
+---
+
+Code: [Web App](https://github.com/cpsupermileage/2026-Telemetry-PWA), [Firmware](https://github.com/cpsupermileage/2026-Telemetry-PWA-esp32).
