@@ -7,8 +7,7 @@ edited: '2026-11-17'
 coverAlt: 'tyler wearing a gray furry helmet with a blue LED face on the visor'
 ---
 
-<!-- svelte-ignore script_context_deprecated -->
-<script lang="ts" context="module">
+<script lang="ts" module>
     import cover from "./cover.jpg?post-cover&as=picture"
     import lqip from "./cover.jpg?lqip"
     export { cover, lqip }

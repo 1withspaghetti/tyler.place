@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Separator } from '#components/ui/separator';
+	import { Separator } from '#components/ui/separator/index.ts';
 	import type { PageData } from './$types';
 	import { resolve } from '$app/paths';
 	import SvelteSeo from 'svelte-seo';
-	import './prism-atom-dark.css';
+	import '@twinkleplop/theme-github/dark';
 
 	let { data }: { data: PageData } = $props();
 

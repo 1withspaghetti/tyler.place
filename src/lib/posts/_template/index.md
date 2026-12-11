@@ -9,8 +9,7 @@ actionHref: 'https://example.com'
 actionText: 'Visit'
 ---
 
-<!-- svelte-ignore script_context_deprecated -->
-<script lang="ts" context="module">
+<script lang="ts" module>
     export { default as cover } from "./cover.jpg?post-cover&as=picture"
     export { default as lqip } from "./cover.jpg?lqip"
 </script>

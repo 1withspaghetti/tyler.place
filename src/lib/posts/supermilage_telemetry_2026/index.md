@@ -7,8 +7,7 @@ edited: '2026-12-08'
 coverAlt: 'a car dashboard showing speed, efficiency, and a map view'
 ---
 
-<!-- svelte-ignore script_context_deprecated -->
-<script lang="ts" context="module">
+<script lang="ts" module>
     export { default as cover } from "./cover.png?post-cover&as=picture"
     export { default as lqip } from "./cover.png?lqip"
 
@@ -61,7 +60,7 @@ The phone itself could also collect more data for me, including GPS location and
 
 ## Infrastructure Design
 
-For this Car -> Phone -> Cloud data pipeline to work well, it needed to be resilient to errors such as a lack of cellular connection. Because of this, I designed the phone application with a **local-first philosophy**. It was built as a PWA (Progressive Web App) to run on any phone and work offline despite being a website. Additionally, it stored all data it received in a local [IndexedDB ](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) and synced the data when a connection was available. This was a great call as, during the competition, connection dropped multiple times.
+For this Car -> Phone -> Cloud data pipeline to work well, it needed to be resilient to errors such as a lack of cellular connection. Because of this, I designed the phone application with a *local-first philosophy*. It was built as a PWA (Progressive Web App) to run on any phone and work offline despite being a website. Additionally, it stored all data it received in a local [IndexedDB ](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) and synced the data when a connection was available. This was a great call as, during the competition, connection dropped multiple times.
 
 The final decision was that of cloud infrastructure. We wanted and easy live sync, a relational, and notable free database. Some considerations included [Supabase](https://supabase.com/), any [PostgreSQL](https://www.postgresql.org/) DB attached to [ElectricSQL](https://electric.ax/), and [Pocketbase](https://pocketbase.io/). For one reason or another such as pricing or data retention, we actually decided against these options and went with a typical serverless backend with manual webhook sync using [Cloudflare Workers](https://www.cloudflare.com/products/workers/) and [Durable Objects](https://www.cloudflare.com/products/durable-objects/). This way, we had full control over the sync functionality and a generous free-tier. I'm not sponsored, just a big fan of their products. (Although, if someone from Cloudflare is reading this, feel free to [hit us up](https://sites.google.com/view/calpolysupermileage/contact-us)!)
 
@@ -80,3 +79,5 @@ This spectator interface is also built to be public, meaning anybody in the stan
 
 <PostImage src={spectator_screen_1} lqip={spectator_screen_1_lqip} />
 <PostImage src={spectator_screen_1} lqip={spectator_screen_2_lqip} />
+
+$` a+b `$

@@ -10,8 +10,7 @@ actionHref: 'https://backgammon.tyler.place/'
 actionText: 'Open Simulator'
 ---
 
-<!-- svelte-ignore script_context_deprecated -->
-<script lang="ts" context="module">
+<script lang="ts" module>
     export { default as cover } from "./cover.jpg?post-cover&as=picture"
     export { default as lqip } from "./cover.jpg?lqip"
 
@@ -27,18 +26,18 @@ _(Also, if you don't already know the rules of Backgammon, I highly recommend le
 
 I've always had a passion for optimizing or solving games, I've written quick scripts all the time but this one really challenged me. Not because it was a difficult concept to turn into code, but because of _how many_ dice rolls happen, each one sending the game in a different direction.
 
-While my roommates continued to play, I began focusing on the **win probability of each person**, specifically while **bearing off**. Thats the part of the game when all your pieces are in your home and you are rolling to get them off. This part is strategically important because you may want to double the point value of the game if you know your more likely to win.
+While my roommates continued to play, I began focusing on the *win probability of each person*, specifically while *bearing off*. Thats the part of the game when all your pieces are in your home and you are rolling to get them off. This part is strategically important because you may want to double the point value of the game if you know your more likely to win.
 
 There are two ways you could go about figuring out your win probability:
 
-- **Simulating N games** from the current board state and estimating the probability of wins.
-- **Calculating every single game**, every possible dice roll and all possibilities down that timeline.
+- *Simulating N games* from the current board state and estimating the probability of wins.
+- *Calculating every single game*, every possible dice roll and all possibilities down that timeline.
 
 And if you know me well, an estimate simply wasn't good enough. _I needed perfection_.
 
 As I developed a simple solver in JavaScript, the biggest issue became apparent: There are a _lot_ of possible backgammon outcomes. Any bearing-off state with more than 6 or pieces was taking >1000ms or greater than 1 second. Given that I want to run this with up to 15 pieces, it might be a few hours before I got my answer.
 
-At the same time, my fellow CS roommate had developed a quick python script which simulated ~10,000 games using random number generators. It could give you quick answers for any board size, and if I wanted my solution to be at all viable, it needed to match that performance.
+At the same time, my fellow CS roommate had developed a quick python script which simulated \~10,000 games using random number generators. It could give you quick answers for any board size, and if I wanted my solution to be at all viable, it needed to match that performance.
 
 I ported my program to C++, which already had major gains compared to the JavaScript. You can see a trimmed down version of the code here, which iterates over the two dice rolls for every board state before making the moves and calling itself recursively. You can see how this calculation time adds up fast...
 
@@ -98,7 +97,7 @@ I implemented a cache using the hash of a board state, and checked that cache ev
 > Computed 30262699920682354 outcomes in 41 ms
 ```
 
-41ms?? For an average-sized board as well?? But I double-checked the probabilities with my friend's rng simulation as, low and behold, it was correct! The calculator only needed to iterate through very little games to make all the calculations that were strictly necessary, resulting in speeds that were **even faster** than the rng simulation approach, with **perfect accuracy**.
+41ms?? For an average-sized board as well?? But I double-checked the probabilities with my friend's rng simulation as, low and behold, it was correct! The calculator only needed to iterate through very little games to make all the calculations that were strictly necessary, resulting in speeds that were *even faster* than the rng simulation approach, with *perfect accuracy*.
 
 And, with this tool under my belt, nobody wanted to play backgammon with me anymore...
 

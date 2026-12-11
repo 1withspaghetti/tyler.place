@@ -5,10 +5,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import lqip from 'vite-plugin-lqip';
 import { imagetools } from 'vite-imagetools';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
-import remarkBreaks from 'remark-breaks';
-import type { Plugin } from 'unified';
+import { external_links } from '@mdsvex/plugin-external-links';
 
 export default defineConfig({
 	plugins: [
@@ -27,6 +24,12 @@ export default defineConfig({
 				return new URLSearchParams();
 			}
 		}),
+		mdsvex({
+			extensions: ['.svx', '.md'],
+			heading_ids: true,
+			smart_punctuation: true,
+			plugins: [external_links({ target: '_blank', new_tab_label: 'opens in a new tab' })]
+		}),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -34,13 +37,6 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
-			preprocess: [
-				mdsvex({
-					extensions: ['.svx', '.md'],
-					remarkPlugins: [remarkGfm, remarkBreaks as unknown as Plugin],
-					rehypePlugins: [rehypeSlug as unknown as Plugin]
-				})
-			],
 			extensions: ['.svelte', '.svx', '.md']
 		})
 	]
