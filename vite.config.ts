@@ -41,10 +41,7 @@ export default defineConfig({
 					rehypePlugins: [rehypeSlug as unknown as Plugin]
 				})
 			],
-			extensions: ['.svelte', '.svx', '.md'],
-			alias: {
-				'@/*': './src/lib/*'
-			}
+			extensions: ['.svelte', '.svx', '.md']
 		})
 	]
 });

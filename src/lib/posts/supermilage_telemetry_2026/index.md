@@ -12,7 +12,7 @@ coverAlt: 'a car dashboard showing speed, efficiency, and a map view'
     export { default as cover } from "./cover.png?post-cover&as=picture"
     export { default as lqip } from "./cover.png?lqip"
 
-    import PostImage from "$lib/components/PostImage.svelte"
+    import PostImage from "#lib/components/PostImage.svelte"
 
     import infrastructure_diagram from "./infrastructure_diagram.png?post-image&as=picture"
     import infrastructure_diagram_lqip from "./infrastructure_diagram.png?lqip"

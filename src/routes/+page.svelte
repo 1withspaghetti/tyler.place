@@ -1,13 +1,13 @@
 <script lang="ts">
 	import SvelteSeo from 'svelte-seo';
-	import HeroImage from '$lib/components/HeroImage.svelte';
-	import mask_base64 from '$lib/assets/imgs/mountain_mask.png?aspect=9:16&height=1080&fit=cover&position=center&format=webp&quality=100&inline';
+	import HeroImage from '#lib/components/HeroImage.svelte';
+	import mask_base64 from '#lib/assets/imgs/mountain_mask.png?aspect=9:16&height=1080&fit=cover&position=center&format=webp&quality=100&inline';
 	import { scrollY } from 'svelte/reactivity/window';
-	import ShareBar from '@/components/ShareBar.svelte';
-	import LogoFactory from '@/components/logo-factory/LogoFactory.svelte';
+	import ShareBar from '#components/ShareBar.svelte';
+	import LogoFactory from '#components/logo-factory/LogoFactory.svelte';
 	import type { PageProps } from './$types';
-	import PostCard from '@/components/PostCard.svelte';
-	import Footer from '@/components/Footer.svelte';
+	import PostCard from '#components/PostCard.svelte';
+	import Footer from '#components/Footer.svelte';
 	import { resolve } from '$app/paths';
 
 	const titleTranslate = $derived(Math.min(scrollY.current || 0, 1000) / 5);
@@ -50,9 +50,8 @@
 	<section
 		class="mx-auto mb-12 flex max-w-4xl flex-col-reverse items-center justify-center gap-12 p-8 md:flex-row"
 	>
-		<div>
-			<LogoFactory class="size-80" />
-		</div>
+		<div><LogoFactory class="size-80" /></div>
+
 		<div>
 			<h2 id="about" class="mb-4 font-heading text-3xl font-bold">Who am I?</h2>
 			<p class="mb-6">
@@ -73,7 +72,8 @@
 					internal website
 				</a>
 				for University of Washington Astronomy, and cosplay with a
-				<a href={resolve('/post/making_a_protogen')} target="_blank" class="underline">
+
+				<a href={resolve('post/making_a_protogen')} target="_blank" class="underline">
 					self-made protogen head
 				</a>.
 			</p>

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { cn } from '@/utils';
-	import { Button } from '$lib/components/ui/button';
+	import { cn } from '#utils';
+	import { Button } from '#lib/components/ui/button/index.ts';
 
 	let { class: className, ...restProps }: HTMLAttributes<HTMLElement> = $props();
 </script>

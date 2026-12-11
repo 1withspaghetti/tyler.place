@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Separator } from '@/components/ui/separator';
+	import { Separator } from '#components/ui/separator';
 	import type { PageData } from './$types';
 	import { resolve } from '$app/paths';
 	import SvelteSeo from 'svelte-seo';

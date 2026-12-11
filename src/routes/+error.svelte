@@ -2,10 +2,10 @@
 	import SvelteSeo from 'svelte-seo';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { Button } from '@/components/ui/button';
+	import { Button } from '#components/ui/button/index.ts';
 	import { ChevronLeft } from '@lucide/svelte';
-	import Header from '@/components/Header.svelte';
-	import Footer from '@/components/Footer.svelte';
+	import Header from '#components/Header.svelte';
+	import Footer from '#components/Footer.svelte';
 </script>
 
 <SvelteSeo title="Error | Tyler Place" />

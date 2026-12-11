@@ -1,4 +1,4 @@
-import type { Post } from '$lib/posts';
+import type { Post } from '#lib/posts.ts';
 import type { PageLoad } from './$types';
 
 export const prerender = true;

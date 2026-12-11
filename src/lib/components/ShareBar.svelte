@@ -3,7 +3,7 @@
 	import { toast } from 'svelte-sonner';
 	import { SiGithub } from '@icons-pack/svelte-simple-icons';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { cn } from '@/utils';
+	import { cn } from '#utils';
 
 	let { class: className, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
 

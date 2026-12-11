@@ -13,7 +13,7 @@ coverAlt: 'tyler wearing a gray furry helmet with a blue LED face on the visor'
     import lqip from "./cover.jpg?lqip"
     export { cover, lqip }
 
-    import PostImage from "$lib/components/PostImage.svelte"
+    import PostImage from "#lib/components/PostImage.svelte"
 
     import initial_shipment from "./initial_shipment.jpg?post-image&as=picture"
     import initial_shipment_lqip from "./initial_shipment.jpg?lqip"

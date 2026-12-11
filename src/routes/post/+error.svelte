@@ -2,7 +2,7 @@
 	import SvelteSeo from 'svelte-seo';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { Button } from '@/components/ui/button';
+	import { Button } from '#components/ui/button/index.ts';
 	import { ChevronLeft } from '@lucide/svelte';
 </script>
 

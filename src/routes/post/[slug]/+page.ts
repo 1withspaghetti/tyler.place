@@ -1,4 +1,4 @@
-import { getPost, getPosts } from '@/posts';
+import { getPost, getPosts } from '#lib/posts.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 

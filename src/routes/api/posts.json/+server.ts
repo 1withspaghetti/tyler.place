@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPosts } from '$lib/posts';
+import { getPosts } from '#lib/posts.ts';
 
 export const prerender = true; // This will make the page prerendered
 

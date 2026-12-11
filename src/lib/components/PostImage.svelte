@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PictureExport } from '@/types/imageTools';
 	import type { LqipExport } from '@/types/lqip';
-	import { cn } from '@/utils';
+	import { cn } from '#utils';
 	import type { HTMLImgAttributes } from 'svelte/elements';
 
 	let {

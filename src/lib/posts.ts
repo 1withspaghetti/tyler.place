@@ -12,7 +12,7 @@ export interface Post extends MetadataExport {
 export async function getPosts() {
 	let posts: Post[] = [];
 
-	const paths = import.meta.glob('$lib/posts/*/index.md');
+	const paths = import.meta.glob('#lib/posts/*/index.md');
 
 	for (const path in paths) {
 		const file = await paths[path]();
@@ -46,7 +46,7 @@ export interface PostWithContent extends Post {
 export async function getPost(slug: string) {
 	if (!dev && slug.startsWith('_')) return undefined;
 	try {
-		const file = await import(`$lib/posts/${slug}/index.md`);
+		const file = await import(`#lib/posts/${slug}/index.md`);
 
 		if (file && typeof file === 'object' && 'metadata' in file && 'default' in file) {
 			const metadata = file.metadata as MetadataExport;

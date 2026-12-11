@@ -15,7 +15,7 @@ actionText: 'Open Simulator'
     export { default as cover } from "./cover.jpg?post-cover&as=picture"
     export { default as lqip } from "./cover.jpg?lqip"
 
-    import PostImage from "$lib/components/PostImage.svelte"
+    import PostImage from "#lib/components/PostImage.svelte"
 
     import cache_realization from "./cache_realization.png?post-image&as=picture"
     import cache_realization_lqip from "./cache_realization.png?lqip"

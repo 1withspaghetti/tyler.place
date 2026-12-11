@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Post } from '@/posts';
-	import * as Card from '$lib/components/ui/card';
+	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from './ui/button';
 	import { resolve } from '$app/paths';
 	import { ExternalLink } from '@lucide/svelte';
